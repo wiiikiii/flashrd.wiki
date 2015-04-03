@@ -8,14 +8,17 @@ This guide takes the user step by step through the process of building and custo
 
 * edit fstab to allow chrooting to system folder located on /home partition  
 `sudo vi /etc/fstab`  
-`remove nodev from /home line (this allows for chroot /dev/tty device to be created)`  
-`save and remount /home filesystem, or simply reboot`
+* remove "nodev" from the /home partition line. (this allows for chroot /dev/tty device to be created).
+* save /etc/fstab and then remount the '/home' filesystem  
+`sudo mount -u /home`
+* or simply reboot  
 
-* install flashrd and system sources  
+* Clone the flashrd software    
 `cd ~; pkg_add git; git clone https://github.com/yellowman/flashrd.git`  
+*  Instal the OpenBSD system sources  
 `cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_6 src`
  
-* create folder for source OpenBSD system and extracted flashrd image files  
+* create a folder for the OpenBSD chroot system and one for any extracted flashrd image files  
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
