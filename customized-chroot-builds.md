@@ -22,9 +22,9 @@ This guide takes the user step by step through the process of building and custo
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
-* First set some variables with the filenames to download
+* First set some variables with the download URL and filenames to make life easier  
 `export MIR=http://mirrors.sonic.net/openbsd/5.6/i386 SETS='etc56.tgz base56.tgz man56.tgz comp56.tgz SHA256 SHA256.sig'`  
-* Use these variables in a for loop to automate the download process  
+* Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done`
 
 * Check file integrity of downloaded files by first verifying the SHA256 checklist signature  
