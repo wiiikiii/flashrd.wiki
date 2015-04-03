@@ -13,9 +13,9 @@ This guide takes the user step by step through the process of building and custo
 `sudo mount -u /home`
 * or simply reboot  
 
-* Clone the flashrd software    
+* clone the flashrd software    
 `cd ~; pkg_add git; git clone https://github.com/yellowman/flashrd.git`  
-*  Instal the OpenBSD system sources  
+*  install the OpenBSD system sources  
 `cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_6 src`
  
 * create a folder for the OpenBSD chroot system and one for any extracted flashrd image files  
