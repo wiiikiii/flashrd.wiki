@@ -103,8 +103,8 @@ verify SHA256 checklist signature
 * Note number of sectors for flash device and use that value in this command  
 `cd ~/flashrd;sudo growimg -l <flash-device-sectors> flashimg.i386-<date>`
 * You'll see some output like this:  
-`Grow completed.`
-`New 1923MB image is located at /tmp/growimg.cAelkm`
+> Grow completed.
+> New 1923MB image is located at /tmp/growimg.cAelkm
 * Optionally copy or move the resized image file out of /tmp for longer term storage and safekeeping  
 `sudo mv /tmp/growimg.cAelkm ~/openbsd-5.6-flashrd-2GB.img`
 * write the resized image directly to the flash device  
