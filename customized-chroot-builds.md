@@ -1,4 +1,4 @@
-This guide takes the user step by step through the process of of building and customizing on OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
+This guide takes the user step by step through the process of building and customizing an OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
 
 # Create and update the base chroot system
 
