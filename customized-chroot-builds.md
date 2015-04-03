@@ -18,16 +18,16 @@ This guide takes the user step by step through the process of building and custo
 * create folder for source OpenBSD system and extracted flashrd image files  
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
-* Download install sets  
-`export MIR=http://mirrors.sonic.net/openbsd/5.6/i386 SETS='etc56.tgz base56.tgz man56.tgz comp56.tgz'`  
-CHKSUM='SHA256 SHA256.sig'`  
+#### Download, verify and extract the install sets  
+* First set some variables with the filenames to download
+`export MIR=http://mirrors.sonic.net/openbsd/5.6/i386 SETS='etc56.tgz base56.tgz man56.tgz comp56.tgz SHA256 SHA256.sig'`  
+* Use these variables in a for loop to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done`
 
-* Check file integrity  
-verify SHA256 checklist signature
+* Check file integrity of downloaded files by first verifying the SHA256 checklist signature  
 `signify -V -p /etc/signify/openbsd-56-base.pub -m SHA256`
 
-* verify the checksum for each install set tarball  
+* Then verify the SHA256 checksum for each install set tarball  
 `sha256 -C SHA256 $SETS`
 
 * extract set tarballs preserving permissions and attributes, remove downloaded files  
