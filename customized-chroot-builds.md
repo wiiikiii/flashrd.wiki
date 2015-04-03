@@ -1,6 +1,6 @@
 This guide takes the user step by step through the process of of building and customizing on OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
 
-## Create and update the base chroot system
+# Create and update the base chroot system
 
 * install a new openbsd system
 * patch the system
@@ -51,7 +51,7 @@ verify SHA256 checklist signature
 
 * remove pkg bkup files from /var to conserve space
 
-## build and install custom software from source
+# build and install custom software from source
 `mkdir /usr/local/src; cd /usr/local/src`
 
 ### LibreSSL
@@ -90,7 +90,7 @@ verify SHA256 checklist signature
 `rm -rf /usr/local/src/*`
 `exit`
  
-## build flashrd image
+# build flashrd image
 `cd ~/flashrd; sudo ./flashrd ~/chrbsd`
  
 * customize the flashrd image with things like com0 port, dns servers hostname, etc
@@ -134,7 +134,7 @@ verify SHA256 checklist signature
 * move updated system files from /flash/new to /flash as per the flashrd faq and reboot
 `mv /flash/new/* /flash/; reboot`
 
-## First boot
+# First boot
 
 * login and sync the system time
 `rdate -v us.pool.ntp.org`
