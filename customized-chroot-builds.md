@@ -40,10 +40,13 @@ This guide takes the user step by step through the process of building and custo
 `cd ~/chrbsd/dev`  
 `sudo ./MAKEDEV std`
  
-* copy openup to chroot system, enter chroot system, fix name resolution, then patch system with latest updates using openup  
-`sudo cp /usr/local/sbin/openup ~/chrbsd/usr/local/sbin/`  
-`sudo chroot ~/chrbsd /bin/ksh`  
-`echo "nameserver 213.73.91.35" > /etc/resolv.conf`  
+* copy openup to chroot system    
+`sudo cp /usr/local/sbin/openup ~/chrbsd/usr/local/sbin/`
+* enter the chroot system  
+`sudo chroot ~/chrbsd /bin/ksh`
+* fix name resolution  
+`echo "nameserver 213.73.91.35" > /etc/resolv.conf`
+* patch system with latest updates using openup  
 `openup`
 * remove the openup binpatch files from /var to conserve space  
 `rm -rf /var/db/binpatch/*`
