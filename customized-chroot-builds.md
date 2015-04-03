@@ -1,5 +1,7 @@
 This guide takes the user step by step through the process of of building and customizing on OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
 
+## Create and update the base chroot system
+
 * install a new openbsd system
 * patch the system
 `sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; chmod +x /usr/local/sbin/openup; sudo openup`
@@ -74,9 +76,9 @@ verify SHA256 checklist signature
 
 ### OpenSMTPD
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.4.tar.gz`
-#Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.4.txt
+* Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.4.txt
 `sha256 -q opensmtpd-5.4.4.tar.gz`
-# build
+* build
 `cd opensmtpd-5.4.4/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install`
 `rm -rf /usr/local/src/*`
 
