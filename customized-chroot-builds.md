@@ -6,9 +6,9 @@ This guide takes the user step by step through the process of building and custo
 * patch the system  
 `sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; chmod +x /usr/local/sbin/openup; sudo openup`
 
-* edit fstab to allow chrooting to system folder located on /home partition  
+* edit fstab to allow chrooting to a separate OpenBSD operating system folder located on /home partition  
 `sudo vi /etc/fstab`  
-* remove "nodev" from the /home partition line. (this allows for chroot /dev/tty device to be created).
+* remove the "nodev" option from the /home partition mount line. This allows the chroot /dev/tty device to be created.
 * save /etc/fstab and then remount the '/home' filesystem  
 `sudo mount -u /home`
 * or simply reboot  
