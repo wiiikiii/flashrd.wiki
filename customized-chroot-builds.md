@@ -3,7 +3,7 @@ This guide takes the user step by step through the process of building and custo
 # Create and update the base chroot system
 
 * install a new openbsd system
-* patch the system
+* patch the system  
 `sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; chmod +x /usr/local/sbin/openup; sudo openup`
 
 * edit fstab to allow chrooting to system folder located on /home partition
