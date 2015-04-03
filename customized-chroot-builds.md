@@ -1,0 +1,147 @@
+This guide takes the user step by step through the process of of building and customizing on OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
+
+# install a new openbsd system
+# patch the system
+`sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; chmod +x /usr/local/sbin/openup; sudo openup`
+
+# edit fstab to allow chrooting to system folder located on /home partition
+`sudo vi /etc/fstab`
+`remove nodev from /home line (this allows for chroot /dev/tty device to be created)`
+`save and remount /home filesystem, or simply reboot`
+
+# install flashrd and system sources
+`cd ~; pkg_add git; git clone https://github.com/yellowman/flashrd.git`
+`cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_6 src`
+ 
+# create folder for source OpenBSD system and extracted flashrd image files
+`mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
+
+# Download install sets
+`export MIR=http://mirrors.sonic.net/openbsd/5.6/i386 SETS='etc56.tgz base56.tgz man56.tgz comp56.tgz' CHKSUM='SHA256 SHA256.sig'`
+`for i in $SETS; do ftp $MIR/$i; done`
+
+## Check file integrity
+# verify SHA256 checklist signature
+`signify -V -p /etc/signify/openbsd-56-base.pub -m SHA256`
+
+# verify the checksum for each install set tarball
+`sha256 -C SHA256 $SETS`
+
+# extract set tarballs preserving permissions and attributes, remove downloaded files
+`for i in $SETS; do sudo pax -rvzf $i -p e; done; rm *.tgz SHA256*`
+ 
+# prepare extracted system install set folder for chroot by creating devices
+`cd ~/chrbsd/dev`
+`sudo ./MAKEDEV std`
+ 
+# copy openup to chroot system, enter chroot system, fix name resolution, then patch system with latest updates using openup
+`sudo cp /usr/local/sbin/openup ~/chrbsd/usr/local/sbin/`
+`sudo chroot ~/chrbsd /bin/ksh`
+`echo "nameserver 213.73.91.35" > /etc/resolv.conf`
+`openup`
+# remove the openup binpatch files from /var to conserve space
+`rm -rf /var/db/binpatch/*`
+
+# install desired software from packages
+`pkg_add -iv dnstop drill pftop toprump rsync iperf dnscrypt-proxy ` # polipo tor whatevs
+# groupadd -g 688 _dnscrypt-proxy
+# useradd -c 'dnscrypt-proxy user' -d /var/empty -g 688 -s /sbin/nologin -u 688 _dnscrypt-proxy 
+
+# remove pkg bkup files from /var to conserve space
+
+## build and install custom software from source
+`mkdir /usr/local/src; cd /usr/local/src`
+
+## LibreSSL
+# set variables for mirror and filenames to download
+`export mirror=http://mirrors.sonic.net/openbsd/libressl files='libressl-2.1.6.tar.gz SHA256 SHA256.sig libressl.pub'`
+# run for loop to download files
+`for i in $files; do ftp $mirror/$i; done`
+
+# verify SHA256 checklist signature
+`signify -V -p libressl.pub -m SHA256`
+# verify the checksum for tarball
+`sha256 -C SHA256 libressl-2.1.6.tar.gz`
+# build the software
+`cd libressl-2.1.6; ./configure; make check; make install`
+# remove old binary and source files; create symlink for new binary
+`rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
+
+## OpenVPN
+`touch /etc/hostname.tun0; pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`
+`cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`
+`rm -rf /usr/local/src/*`
+
+## OpenSMTPD
+`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.4.tar.gz`
+#Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.4.txt
+`sha256 -q opensmtpd-5.4.4.tar.gz`
+# build
+`cd opensmtpd-5.4.4/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install`
+`rm -rf /usr/local/src/*`
+
+## Tor
+`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.11.tar.gz | pax -rvz`
+`cd tor-0.2.5.11; ./configure --sysconfdir=/etc; make check; make install`
+
+# remove source files after install to conserve space and exit chroot
+`rm -rf /usr/local/src/*`
+`exit`
+ 
+# build flashrd image
+`cd ~/flashrd; sudo ./flashrd ~/chrbsd`
+ 
+# customize the flashrd image with things like com0 port, dns servers hostname, etc
+`sudo cfgflashrd -i flashimg.i386-date -c 38400 -o onetime.tgz -t US/Pacific \`
+`-dns 213.73.91.35 -ntp us.pool.ntp.org -hostname flashrd.local ~/chrbsd/`
+
+## New installations: writing the image direct to a CF card
+##
+# insert flash device to determine media sector size
+`dmesg|grep sectors`
+# Note number of sectors for flash device and use that value in this command
+`cd ~/flashrd;sudo growimg -l <flash-device-sectors> flashimg.i386-<date>`
+## You'll see some output like this:
+# Grow completed.
+# New 1923MB image is located at /tmp/growimg.cAelkm
+## Optionally copy or move the resized image file out of /tmp for longer term storage and safekeeping
+`sudo mv /tmp/growimg.cAelkm ~/openbsd-5.6-flashrd-2GB.img`
+# write the resized image directly to the flash device
+`sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
+
+
+## Upgrade installations: extracting bsd/openbsd.vnd/var.tar and copying to /flash dir
+##
+# extract bsd/openbsd.vnd/var.tar files from the flashrd image and move them to 'imgfiles' dir
+`sudo vnconfig vnd0 ~/flashrd/flashimg.i386-date`
+`sudo mount /dev/vnd0a /mnt; cp /mnt/bsd /mnt/openbsd.vnd /mnt/var.tar ~/imgfiles`
+`sudo umount /mnt; sudo vnconfig -u vnd0`
+ 
+# move the files from ~/imgfiles on the build system to /flash/new dir on an existing flashrd system using scp
+`scp ~/imgfiles/* user@flashrd.local:/flash/new/`
+ 
+# login into existing flashrd system and backup your config files to /flash/onetime.tgz
+# This way they are automatically extracted by the updated system on first boot
+
+## for example.host
+`tar czf /flash/onetime.tgz -C / /etc/hostname.* /etc/myname /etc/ssh /etc/passwd /etc/master.passwd \`
+`/etc/pwd.db /etc/spwd.db /etc/pf.conf /etc/resolv.conf /etc/rc.conf.local /etc/group \`
+`/etc/mail /var/unbound /var/nsd /etc/rc.flashrd.sub /etc/dhcpd.conf /etc/sysctl.conf \`
+`/etc/ntpd.conf /etc/bgpd.conf /etc/rc.d/dnscrypt_proxy /etc/dhclient.conf`
+ 
+# move existing bsd | openbsd.vnd | var.tar files to /flash/old
+`mv /flash/{bsd,openbsd.vnd,var.tar} /flash/old/`
+
+# move updated system files from /flash/new to /flash as per the flashrd faq and reboot
+`mv /flash/new/* /flash/; reboot`
+
+## First boot
+
+# login and sync the system time
+`rdate -v us.pool.ntp.org`
+
+# set gateway
+vi /etc/mygate
+
+# update pkg.conf
+vi /etc/pkg.conf
