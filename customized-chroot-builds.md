@@ -1,6 +1,6 @@
 This guide takes the user step by step through the process of building and customizing an OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
 
-# Create and update the base chroot system
+## Create and update the base chroot system
 
 * install a new openbsd system
 * patch the system  
@@ -52,10 +52,10 @@ This guide takes the user step by step through the process of building and custo
 
 * remove pkg bkup files from /var to conserve space  
 
-# build and install custom software from source
+## build and install custom software from source
 `mkdir /usr/local/src; cd /usr/local/src`
 
-### LibreSSL
+#### LibreSSL
 * set variables for mirror and filenames to download  
 `export mirror=http://mirrors.sonic.net/openbsd/libressl files='libressl-2.1.6.tar.gz SHA256 SHA256.sig libressl.pub'`
 * run for loop to download files  
@@ -70,12 +70,12 @@ This guide takes the user step by step through the process of building and custo
 * remove old binary and source files; create symlink for new binary  
 `rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
 
-### OpenVPN
+#### OpenVPN
 `touch /etc/hostname.tun0; pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
 `cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`  
 `rm -rf /usr/local/src/*`
 
-### OpenSMTPD
+#### OpenSMTPD
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.4.tar.gz`
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.4.txt  
 `sha256 -q opensmtpd-5.4.4.tar.gz`
@@ -83,7 +83,7 @@ This guide takes the user step by step through the process of building and custo
 `cd opensmtpd-5.4.4/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install`  
 `rm -rf /usr/local/src/*`
 
-### Tor
+#### Tor
 `cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.11.tar.gz | pax -rvz`  
 `cd tor-0.2.5.11; ./configure --sysconfdir=/etc; make check; make install`
 
@@ -91,14 +91,14 @@ This guide takes the user step by step through the process of building and custo
 `rm -rf /usr/local/src/*`  
 `exit`
  
-# build flashrd image
+## build flashrd image
 `cd ~/flashrd; sudo ./flashrd ~/chrbsd`
  
 * customize the flashrd image with things like com0 port, dns servers hostname, etc  
 `sudo cfgflashrd -i flashimg.i386-date -c 38400 -o onetime.tgz -t US/Pacific \`  
 `-dns 213.73.91.35 -ntp us.pool.ntp.org -hostname flashrd.local ~/chrbsd/`
 
-## New installations: writing the image direct to a CF card
+### New installations: writing the image direct to a CF card
 * insert flash device to determine media sector size  
 `dmesg|grep sectors`
 * Note number of sectors for flash device and use that value in this command  
@@ -111,7 +111,7 @@ This guide takes the user step by step through the process of building and custo
 * write the resized image directly to the flash device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
-## Upgrade installations: extracting bsd/openbsd.vnd/var.tar and copying to /flash dir
+### Upgrade installations: extracting bsd/openbsd.vnd/var.tar and copying to /flash dir
 * extract bsd/openbsd.vnd/var.tar files from the flashrd image and move them to 'imgfiles' dir  
 `sudo vnconfig vnd0 ~/flashrd/flashimg.i386-date`  
 `sudo mount /dev/vnd0a /mnt; cp /mnt/bsd /mnt/openbsd.vnd /mnt/var.tar ~/imgfiles`  
@@ -134,7 +134,7 @@ This guide takes the user step by step through the process of building and custo
 * move updated system files from /flash/new to /flash as per the flashrd faq and reboot  
 `mv /flash/new/* /flash/; reboot`
 
-# First boot
+## First boot
 
 * login and sync the system time  
 `rdate -v us.pool.ntp.org`
