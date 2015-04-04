@@ -71,8 +71,8 @@ This guide takes the user step by step through the process of building and custo
 `signify -V -p libressl.pub -m SHA256`
 * verify the checksum for tarball  
 `sha256 -C SHA256 libressl-2.1.6.tar.gz`
-* build the software  
-`cd libressl-2.1.6; ./configure; make check; make install`
+* Extract and build the software  
+`pax -rvzf libressl-2.1.6; cd libressl-2.1.6; ./configure; make check; make install`
 * remove old binary and source files; create symlink for new binary  
 `rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
 
