@@ -63,7 +63,7 @@ This guide takes the user step by step through the process of building and custo
 
 #### LibreSSL
 * set variables for mirror and filenames to download  
-`export mirror=http://mirrors.sonic.net/openbsd/libressl files='libressl-2.1.6.tar.gz SHA256 SHA256.sig libressl.pub'`
+`export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.1.6.tar.gz SHA256 SHA256.sig libressl.pub'`
 * run for loop to download files  
 `for i in $files; do ftp $mirror/$i; done`
 
