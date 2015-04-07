@@ -77,11 +77,15 @@ This guide takes the user step by step through the process of building and custo
 `rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
 
 #### OpenVPN
-`touch /etc/hostname.tun0; pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
+* create tun adapter
+`touch /etc/hostname.tun0`
+* install dependency, download source and build
+`pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
 `cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`  
 `rm -rf /usr/local/src/*`
 
 #### OpenSMTPD
+* download source
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.4.tar.gz`
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.4.txt  
 `sha256 -q opensmtpd-5.4.4.tar.gz`
@@ -90,8 +94,9 @@ This guide takes the user step by step through the process of building and custo
 `rm -rf /usr/local/src/*`
 
 #### Tor
+* extract and build software
 `cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.11.tar.gz | pax -rvz`  
-`cd tor-0.2.5.11; ./configure --sysconfdir=/etc; make check; make install`
+`cd tor-0.2.5.11; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
 * remove source files after install to conserve space and exit chroot  
 `rm -rf /usr/local/src/*`  
