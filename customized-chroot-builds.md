@@ -77,15 +77,15 @@ This guide takes the user step by step through the process of building and custo
 `rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
 
 #### OpenVPN
-* create tun adapter
+* create tun adapter  
 `touch /etc/hostname.tun0`
-* install dependency, download source and build
+* install dependency, download source and build  
 `pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
 `cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`  
 `rm -rf /usr/local/src/*`
 
 #### OpenSMTPD
-* download source
+* download source  
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.4.tar.gz`
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.4.txt  
 `sha256 -q opensmtpd-5.4.4.tar.gz`
