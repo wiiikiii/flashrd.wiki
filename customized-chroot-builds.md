@@ -94,7 +94,7 @@ This guide takes the user step by step through the process of building and custo
 `rm -rf /usr/local/src/*`
 
 #### Tor
-* extract and build software
+* extract and build software  
 `cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.11.tar.gz | pax -rvz`  
 `cd tor-0.2.5.11; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
