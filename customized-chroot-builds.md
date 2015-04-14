@@ -124,8 +124,8 @@ This guide takes the user step by step through the process of building and custo
 * write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system. Use `dmesg | grep sd` to find the correct device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
-#### Upgrade installations: extracting bsd / openbsd.vnd / var.tar and copying to /flash dir
-* extract bsd / openbsd.vnd / var.tar files from the flashrd image and move them to 'imgfiles' dir  
+#### Upgrade installations: extracting bsd | openbsd.vnd | var.tar and copying to /flash dir
+* extract bsd | openbsd.vnd | var.tar files from the flashrd image and move them to 'imgfiles' dir  
 `sudo vnconfig vnd0 ~/flashrd/flashimg.i386-<date>`  
 `sudo mount /dev/vnd0a /mnt; cp /mnt/bsd /mnt/openbsd.vnd /mnt/var.tar ~/imgfiles`  
 `sudo umount /mnt; sudo vnconfig -u vnd0`
@@ -144,7 +144,7 @@ This guide takes the user step by step through the process of building and custo
 * move existing bsd | openbsd.vnd | var.tar files to /flash/old  
 `mv /flash/{bsd,openbsd.vnd,var.tar} /flash/old/`
 
-* move updated system files from /flash/new to /flash as per the flashrd faq and reboot  
+* move the updated system files from /flash/new to /flash as per the flashrd faq and reboot  
 `mv /flash/new/* /flash/; reboot`
 
 ## First boot
