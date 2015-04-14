@@ -119,9 +119,9 @@ This guide takes the user step by step through the process of building and custo
 * You'll see some output like this:  
 `Grow completed.`
 `New 1923MB image is located at /tmp/growimg.cAelkm`
-* Optionally copy or move the resized image file out of /tmp for longer term storage and safekeeping  
+* Optionally copy or move the re-sized image file out of /tmp for longer term storage and safekeeping  
 `sudo mv /tmp/growimg.cAelkm ~/openbsd-5.6-flashrd-2GB.img`
-* write the resized image directly to the flash device  
+* write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system. Use `dmesg | grep sd` to find the correct device 
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
 #### Upgrade installations: extracting bsd/openbsd.vnd/var.tar and copying to /flash dir
