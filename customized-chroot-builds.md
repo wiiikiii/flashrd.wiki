@@ -18,7 +18,7 @@ This guide takes the user step by step through the process of building and custo
 *  install the OpenBSD system sources  
 `cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_6 src`
  
-* create a folder for the OpenBSD chroot system and one for any extracted flashrd image files  
+* create a folder for the OpenBSD chroot system and one for any extracted flashrd image files, the move into chroot dir before downloading install sets
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
@@ -33,7 +33,7 @@ This guide takes the user step by step through the process of building and custo
 * Then verify the SHA256 checksum for each install set tarball  
 `sha256 -C SHA256 $SETS`
 
-* extract set tarballs preserving permissions and attributes, remove downloaded files  
+* extract set tarballs preserving permissions and attributes, then remove tarballs  
 `for i in $SETS; do sudo pax -rvzf $i -p e; done; rm *.tgz SHA256*`
  
 * prepare extracted system install set folder for chroot by creating devices  
@@ -53,6 +53,7 @@ This guide takes the user step by step through the process of building and custo
 
 * install desired software from packages  
 `pkg_add -iv dnstop drill pftop toprump rsync iperf dnscrypt-proxy ` # polipo tor whatevs  
+* Manually add any users and groups needed to run services. dnscrypt-proxy example  
 `groupadd -g 688 _dnscrypt-proxy`  
 `useradd -c 'dnscrypt-proxy user' -d /var/empty -g 688 -s /sbin/nologin -u 688 _dnscrypt-proxy `  
 
