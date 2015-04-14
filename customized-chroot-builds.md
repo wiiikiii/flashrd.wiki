@@ -112,7 +112,7 @@ This guide takes the user step by step through the process of building and custo
 `-dns 213.73.91.35 -ntp us.pool.ntp.org -hostname flashrd.local ~/chrbsd/`
 
 #### New installations: writing the image direct to a CF card
-* insert flash device then run following command to determine media sector size  
+* insert a flash storage card and then run the following command to determine the media sector size  
 `dmesg|grep sectors`
 * Note number of sectors for flash device and use that value in this command  
 `cd ~/flashrd;sudo growimg -l <flash-device-sectors> flashimg.i386-<date>`
