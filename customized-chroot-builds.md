@@ -121,12 +121,12 @@ This guide takes the user step by step through the process of building and custo
 `New 1923MB image is located at /tmp/growimg.cAelkm`
 * Optionally copy or move the re-sized image file out of /tmp for longer term storage and safekeeping  
 `sudo mv /tmp/growimg.cAelkm ~/openbsd-5.6-flashrd-2GB.img`
-* write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system. Use `dmesg | grep sd` to find the correct device 
+* write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system. Use `dmesg | grep sd` to find the correct device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
-#### Upgrade installations: extracting bsd/openbsd.vnd/var.tar and copying to /flash dir
-* extract bsd/openbsd.vnd/var.tar files from the flashrd image and move them to 'imgfiles' dir  
-`sudo vnconfig vnd0 ~/flashrd/flashimg.i386-date`  
+#### Upgrade installations: extracting bsd / openbsd.vnd / var.tar and copying to /flash dir
+* extract bsd / openbsd.vnd / var.tar files from the flashrd image and move them to 'imgfiles' dir  
+`sudo vnconfig vnd0 ~/flashrd/flashimg.i386-<date>`  
 `sudo mount /dev/vnd0a /mnt; cp /mnt/bsd /mnt/openbsd.vnd /mnt/var.tar ~/imgfiles`  
 `sudo umount /mnt; sudo vnconfig -u vnd0`
  
