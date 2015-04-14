@@ -60,10 +60,11 @@ This guide takes the user step by step through the process of building and custo
 * remove pkg bkup files from /var to conserve space  
 
 ## build and install custom software from source
+* Create a working 'src' directory and change into it  
 `mkdir /usr/local/src; cd /usr/local/src`
 
 #### LibreSSL
-* set variables for mirror and filenames to download  
+* set variables for the download mirror and filenames  
 `export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.1.6.tar.gz SHA256 SHA256.sig libressl.pub'`
 * run for loop to download files  
 `for i in $files; do ftp $mirror/$i; done`
