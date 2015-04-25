@@ -131,7 +131,7 @@ This guide takes the user step by step through the process of building and custo
 `sudo umount /mnt; sudo vnconfig -u vnd0`
  
 * move the files from ~/imgfiles on the build system to /flash/new dir on an existing flashrd system using scp  
-`scp ~/imgfiles/* user@flashrd.lan:/flash/new/`
+`scp ~/imgfiles/* user@flashrd.tld:/flash/new/`
  
 * login into existing flashrd system and backup your config files to /flash/onetime.tgz This way they are automatically extracted by the updated system on first boot  
 
