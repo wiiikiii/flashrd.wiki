@@ -89,7 +89,7 @@ This guide takes the user step by step through the process of building and custo
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.5.txt  
 `sha256 -q opensmtpd-5.4.5.tar.gz`
 * build with flags to utilize the updated LibreSSL libraries in /usr/local 
-`pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install; rm -rf /usr/local/src/*`  
+`pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install; cd /root; rm -rf /usr/local/src/*`  
 
 #### Tor
 * extract and build with flags to utilize the updated LibreSSL libraries in /usr/local  
@@ -97,7 +97,7 @@ This guide takes the user step by step through the process of building and custo
 `cd tor-0.2.5.12; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
 * remove source files after install to conserve space and exit chroot  
-`rm -rf /usr/local/src/*`  
+`cd /root; rm -rf /usr/local/src/*`  
 `exit`
  
 ## build a flashrd image from the customized OpenBSD chroot system
