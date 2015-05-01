@@ -25,8 +25,7 @@ This guide takes the user step by step through the process of building and custo
 * First set some variables with the download URL and filenames to make life easier  
 `export MIR=http://mirrors.sonic.net/openbsd/5.7/i386 SETS='base57.tgz man57.tgz comp57.tgz' SIG='SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
-`for i in $SETS; do ftp $MIR/$i; done`  
-`for i in $SIG; do ftp $MIR/$i; done`  
+`for i in $SETS; do ftp $MIR/$i; done; for i in $SIG; do ftp $MIR/$i; done`  
 
 * Check file integrity of downloaded files by first verifying the SHA256 checklist signature  
 `signify -V -p /etc/signify/openbsd-57-base.pub -m SHA256`
