@@ -16,19 +16,19 @@ This guide takes the user step by step through the process of building and custo
 * clone the flashrd software    
 `cd ~; pkg_add git; git clone https://github.com/yellowman/flashrd.git`  
 *  install the OpenBSD system sources  
-`cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_6 src`
+`cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_7 src`
  
 * create a folder for the OpenBSD chroot system and one for any extracted flashrd image files, the move into chroot dir before downloading install sets
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
 * First set some variables with the download URL and filenames to make life easier  
-`export MIR=http://mirrors.sonic.net/openbsd/5.6/i386 SETS='etc56.tgz base56.tgz man56.tgz comp56.tgz SHA256 SHA256.sig'`  
+`export MIR=http://mirrors.sonic.net/openbsd/5.7/i386 SETS='etc57.tgz base57.tgz man57.tgz comp57.tgz SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done`
 
 * Check file integrity of downloaded files by first verifying the SHA256 checklist signature  
-`signify -V -p /etc/signify/openbsd-56-base.pub -m SHA256`
+`signify -V -p /etc/signify/openbsd-57-base.pub -m SHA256`
 
 * Then verify the SHA256 checksum for each install set tarball  
 `sha256 -C SHA256 $SETS`
@@ -97,8 +97,8 @@ This guide takes the user step by step through the process of building and custo
 
 #### Tor
 * extract and build software  
-`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.11.tar.gz | pax -rvz`  
-`cd tor-0.2.5.11; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
+`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.12.tar.gz | pax -rvz`  
+`cd tor-0.2.5.12; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
 * remove source files after install to conserve space and exit chroot  
 `rm -rf /usr/local/src/*`  
@@ -120,7 +120,7 @@ This guide takes the user step by step through the process of building and custo
 `Grow completed.`
 `New 1923MB image is located at /tmp/growimg.cAelkm`
 * Optionally copy or move the re-sized image file out of /tmp for longer term storage and safekeeping  
-`sudo mv /tmp/growimg.cAelkm ~/openbsd-5.6-flashrd-2GB.img`
+`sudo mv /tmp/growimg.cAelkm ~/openbsd-5.7-flashrd-2GB.img`
 * write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system. Use `dmesg | grep sd` to find the correct device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
