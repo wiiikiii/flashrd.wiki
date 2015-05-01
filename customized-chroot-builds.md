@@ -22,9 +22,9 @@ This guide takes the user step by step through the process of building and custo
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
-* Download and extract the etc56.tgz install set to obtain critical /etc files like passwd and group which are missing from the 5.7 install sets  
+* First, download and extract the etc56.tgz install set to obtain critical /etc files like passwd and group which are missing from the 5.7 install sets  
 `ftp http://mirrors.sonic.net/openbsd/5.6/i386/etc56.tgz | sudo pax -rvzf - -p e`  
-* First set some variables with the download URL and filenames to make life easier  
+* Now set some variables with the download URL and filenames to make life easier  
 `export MIR=http://mirrors.sonic.net/openbsd/5.7/i386 SETS='base57.tgz man57.tgz comp57.tgz xbase57.tgz' SIG='SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done; for i in $SIG; do ftp $MIR/$i; done`  
