@@ -18,7 +18,7 @@ This guide takes the user step by step through the process of building and custo
 *  install the OpenBSD system sources. (This takes a while, so pick the fastest mirror available and find something else to do while it runs)  
 `cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_7 src`
  
-* create a folder for the OpenBSD chroot system and one for any extracted flashrd image files, the move into chroot dir before downloading install sets
+* create a folder for the OpenBSD chroot system and one for any extracted flashrd image files, the move into chroot dir before downloading install sets  
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
