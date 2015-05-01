@@ -57,8 +57,6 @@ This guide takes the user step by step through the process of building and custo
 `groupadd -g 688 _dnscrypt-proxy`  
 `useradd -c 'dnscrypt-proxy user' -d /var/empty -g 688 -s /sbin/nologin -u 688 _dnscrypt-proxy `  
 
-* remove pkg bkup files from /var to conserve space  
-
 ## build and install custom software from source
 * Create a working 'src' directory and change into it  
 `mkdir /usr/local/src; cd /usr/local/src`
