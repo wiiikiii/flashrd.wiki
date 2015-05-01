@@ -91,12 +91,12 @@ This guide takes the user step by step through the process of building and custo
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.tar.gz`
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.5.txt  
 `sha256 -q opensmtpd-5.4.5.tar.gz`
-* build with flags to use the updated LibreSSL libraries in /usr/local 
+* build with flags to utilize the updated LibreSSL libraries in /usr/local 
 `cd opensmtpd-5.4.5/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install`  
 `rm -rf /usr/local/src/*`
 
 #### Tor
-* extract and build software  
+* extract and build with flags to utilize the updated LibreSSL libraries in /usr/local  
 `cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.12.tar.gz | pax -rvz`  
 `cd tor-0.2.5.12; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
