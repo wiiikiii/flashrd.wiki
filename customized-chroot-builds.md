@@ -37,9 +37,7 @@ This guide takes the user step by step through the process of building and custo
 `for i in $SETS; do sudo pax -rvzf $i -p e; done; rm *.tgz SHA256*`
  
 * prepare extracted system install set folder for chroot by creating devices  
-`cd ~/chrbsd/dev`  
-`sudo ./MAKEDEV std`
- 
+`cd ~/chrbsd/dev; sudo ./MAKEDEV std`  
 * copy openup to chroot system    
 `sudo cp /usr/local/sbin/openup ~/chrbsd/usr/local/sbin/`
 * enter the chroot system  
