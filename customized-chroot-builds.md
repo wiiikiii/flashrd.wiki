@@ -53,7 +53,7 @@ This guide takes the user step by step through the process of building and custo
 
 * install desired software from packages  
 `pkg_add -iv dnstop drill pftop toprump rsync iperf dnscrypt-proxy ` # polipo tor whatevs  
-* Manually add any users and groups needed to run services. dnscrypt-proxy example  
+* Manually add any users and groups needed to run services. dnscrypt-proxy example:  
 `groupadd -g 688 _dnscrypt-proxy`  
 `useradd -c 'dnscrypt-proxy user' -d /var/empty -g 688 -s /sbin/nologin -u 688 _dnscrypt-proxy `  
 
