@@ -23,7 +23,7 @@ This guide takes the user step by step through the process of building and custo
 
 #### Download, verify and extract the install sets  
 * First set some variables with the download URL and filenames to make life easier  
-`export MIR=http://mirrors.sonic.net/openbsd/5.7/i386 SETS='base57.tgz man57.tgz comp57.tgz' SIG='SHA256 SHA256.sig'`  
+`export MIR=http://mirrors.sonic.net/openbsd/5.7/i386 SETS='base57.tgz man57.tgz comp57.tgz xbase57.tgz' SIG='SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done; for i in $SIG; do ftp $MIR/$i; done`  
 
