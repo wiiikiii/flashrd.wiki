@@ -81,8 +81,7 @@ This guide takes the user step by step through the process of building and custo
 `touch /etc/hostname.tun0`
 * install dependency, download source and build  
 `pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
-`cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`  
-`rm -rf /usr/local/src/*`
+`cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install; cd /root; rm -rf /usr/local/src/*`  
 
 #### OpenSMTPD
 * download source  
