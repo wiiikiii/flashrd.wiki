@@ -2,7 +2,7 @@ This guide takes the user step by step through the process of building and custo
 
 ## Create and update the base chroot system
 
-* install a new OpenBSD operating system
+* install a current release of OpenBSD if you don't already have access to one
 * patch the system  
 `sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; chmod +x /usr/local/sbin/openup; sudo openup`
 
