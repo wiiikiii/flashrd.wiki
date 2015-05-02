@@ -97,6 +97,15 @@ This guide takes the user step by step through the process of building and custo
 `cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.12.tar.gz | pax -rvz`  
 `cd tor-0.2.5.12; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
+#### Proxychains-ng
+* install build tools
+`pkg_add git gmake`  
+* clone and build
+`git clone -b openbsd https://github.com/rofl0r/proxychains-ng.git; cd proxychains-ng/`  
+`./configure --prefix=/usr/local --sysconfdir=/etc; gmake && gmake install`  
+* remove build tools
+`pkg_delete git gmake`
+
 * remove source files after install to conserve space and exit chroot  
 `cd /root; rm -rf /usr/local/src/*`  
 `exit`
