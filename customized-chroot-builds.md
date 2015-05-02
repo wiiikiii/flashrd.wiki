@@ -134,7 +134,7 @@ This guide takes the user step by step through the process of building and custo
 * move existing bsd | openbsd.vnd | var.tar files to /flash/old  
 `mv /flash/{bsd,openbsd.vnd,var.tar} /flash/old/`
 
-* move the updated system files from /flash/new to /flash as per the flashrd faq and reboot  
+* move the updated system files from /flash/new to /flash as per the [flashrd FAQ] (http://www.nmedia.net/flashrd/flashrd-faq.html) and reboot  
 `mv /flash/new/* /flash/; reboot`
 
 ## First boot
