@@ -100,7 +100,7 @@ This guide takes the user step by step through the process of building and custo
 ## build a flashrd image from the customized OpenBSD chroot system
 `cd ~/flashrd; sudo ./flashrd ~/chrbsd`
  
-* customize the flashrd image with things like com0 port, dns servers hostname, etc  
+* customize the flashrd image with things like com0 port, dns server, hostname, etc  
 `sudo cfgflashrd -i flashimg.i386-date -c 38400 -o onetime.tgz -t US/Pacific \`  
 `-dns 213.73.91.35 -ntp us.pool.ntp.org -hostname flashrd.local ~/chrbsd/`
 
