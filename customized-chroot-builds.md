@@ -98,9 +98,9 @@ This guide takes the user step by step through the process of building and custo
 `cd tor-0.2.5.12; env CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
 #### Proxychains-ng
-* install build tools
+* install build tools  
 `pkg_add git gmake`  
-* clone and build
+* clone and build  
 `git clone -b openbsd https://github.com/rofl0r/proxychains-ng.git; cd proxychains-ng/`  
 `./configure --prefix=/usr/local --sysconfdir=/etc; gmake && gmake install`  
 * remove build tools
