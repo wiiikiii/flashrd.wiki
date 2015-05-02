@@ -74,11 +74,11 @@ This guide takes the user step by step through the process of building and custo
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.tar.gz`
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.5.txt  
 `sha256 -q opensmtpd-5.4.5.tar.gz`
-* build
+* build  
 `pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; make; make install`  
 
 #### Tor
-* extract and build
+* extract and build  
 `cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.12.tar.gz | pax -rvz`  
 `cd tor-0.2.5.12; ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
