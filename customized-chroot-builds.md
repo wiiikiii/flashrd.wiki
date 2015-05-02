@@ -13,7 +13,7 @@ This guide takes the user step by step through the process of building and custo
 `sudo mount -u /home`
 * or simply reboot  
 
-* clone the flashrd software    
+* Install git and clone the flashrd software    
 `cd ~; pkg_add git; git clone https://github.com/yellowman/flashrd.git`  
 *  install the OpenBSD system sources. (This takes a while, so pick the fastest mirror available and find something else to do while it runs)  
 `cd /usr; sudo cvs -d anoncvs@openbsd.cs.toronto.edu:/cvs -q get -rOPENBSD_5_7 src`
