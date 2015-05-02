@@ -129,10 +129,7 @@ This guide takes the user step by step through the process of building and custo
 * login into existing flashrd system and backup your config files to /flash/onetime.tgz This way they are automatically extracted by the updated system on first boot  
 
 * for example.host  
-`tar czf /flash/onetime.tgz -C / /etc/hostname.* /etc/myname /etc/ssh /etc/passwd /etc/master.passwd \`  
-`/etc/pwd.db /etc/spwd.db /etc/pf.conf /etc/resolv.conf /etc/rc.conf.local /etc/group \`  
-`/etc/mail /var/unbound /var/nsd /etc/rc.flashrd.sub /etc/dhcpd.conf /etc/sysctl.conf \`  
-`/etc/ntpd.conf /etc/bgpd.conf /etc/rc.d/dnscrypt_proxy /etc/dhclient.conf`
+`tar czf /flash/onetime.tgz -C / /etc/hostname.* /etc/myname /etc/ssh /etc/passwd /etc/master.passwd /etc/pwd.db /etc/spwd.db /etc/pf.conf /etc/resolv.conf /etc/rc.conf.local /etc/group /etc/mail /var/unbound /var/nsd /etc/rc.flashrd.sub /etc/dhcpd.conf /etc/sysctl.conf /etc/ntpd.conf /etc/bgpd.conf /etc/rc.d/dnscrypt_proxy /etc/dhclient.conf`
  
 * move existing bsd | openbsd.vnd | var.tar files to /flash/old  
 `mv /flash/{bsd,openbsd.vnd,var.tar} /flash/old/`
