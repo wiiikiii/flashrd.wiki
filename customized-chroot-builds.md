@@ -22,7 +22,7 @@ This guide takes the user step by step through the process of building and custo
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
-* First, download and extract the etc56.tgz install set to obtain critical /etc files like passwd and group which are missing from the 5.7 install sets, then remove send junk in /etc/mail  
+* First, download and extract the etc56.tgz install set to obtain critical /etc files like passwd and group which are missing from the 5.7 install sets, then remove the old sendmail config junk in /etc/mail  
 `ftp http://mirrors.sonic.net/openbsd/5.6/i386/etc56.tgz | sudo pax -rvzf - -p e; rm /etc/mail/*`  
 
 * Now set some variables with the download URL and filenames to make life easier  
