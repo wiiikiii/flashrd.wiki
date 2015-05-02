@@ -88,13 +88,15 @@ This guide takes the user step by step through the process of building and custo
 * clone and build  
 `git clone -b openbsd https://github.com/rofl0r/proxychains-ng.git; cd proxychains-ng/`  
 `./configure --prefix=/usr/local --sysconfdir=/etc; gmake && gmake install`  
-* remove build tools
-`pkg_delete git gmake`
 
-* remove source files after install to conserve space and exit chroot  
+
+#### Cleanup
+* remove build tools  
+`pkg_delete git gmake`
+* remove source files  
 `cd /root; rm -rf /usr/local/src/*`  
 `exit`
- 
+
 ## build a flashrd image from the customized OpenBSD chroot system
 `cd ~/flashrd; sudo ./flashrd ~/chrbsd`
  
