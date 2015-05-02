@@ -62,13 +62,12 @@ This guide takes the user step by step through the process of building and custo
 * Create a working 'src' directory and change into it  
 `mkdir /usr/local/src; cd /usr/local/src`
 
-
 #### OpenVPN
 * create tun adapter  
 `touch /etc/hostname.tun0`
-* install dependency, download source and build  
+* install dependency, download source and build with flags to pickup lzo2 library
 `pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
-`cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install; cd /root; rm -rf /usr/local/src/*`  
+`cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`
 
 #### OpenSMTPD
 * download source  
@@ -76,7 +75,7 @@ This guide takes the user step by step through the process of building and custo
 * Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.5.txt  
 `sha256 -q opensmtpd-5.4.5.tar.gz`
 * build with flags to utilize the updated LibreSSL libraries in /usr/local 
-`pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install; cd /root; rm -rf /usr/local/src/*`  
+`pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make; make install`  
 
 #### Tor
 * extract and build with flags to utilize the updated LibreSSL libraries in /usr/local  
