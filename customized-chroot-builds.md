@@ -36,7 +36,7 @@ This guide takes the user step by step through the process of building and custo
 * Then verify the SHA256 checksum for each install set tarball  
 `sha256 -C SHA256 $SETS`
 
-* extract set tarballs preserving permissions and attributes, then remove tarballs  
+* extract set tarballs preserving permissions and attributes, then remove tarballs and signature files  
 `for i in $SETS; do sudo pax -rvzf $i -p e; done; rm *.tgz SHA256*`
  
 * prepare extracted system install set folder for chroot by creating devices  
