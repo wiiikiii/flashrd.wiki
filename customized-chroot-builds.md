@@ -4,7 +4,7 @@ This guide takes the user step by step through the process of building and custo
 
 * install a current release of OpenBSD if you don't already have access to one
 * patch the system  
-`sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; chmod +x /usr/local/sbin/openup; sudo openup`
+`sudo ftp -o /usr/local/sbin/openup https://stable.mtier.org/openup; sudo chmod +x /usr/local/sbin/openup; sudo openup`
 
 * edit fstab to allow chrooting to a separate OpenBSD operating system folder located on /home partition  
 `sudo vi /etc/fstab`  
