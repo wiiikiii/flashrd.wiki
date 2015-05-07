@@ -55,7 +55,7 @@ This guide takes the user step by step through the process of building and custo
 `rm -rf /var/db/binpatch/*`
 
 * install desired software from packages  
-`pkg_add -iv dnstop drill pftop toprump rsync iperf dnscrypt-proxy ` # polipo tor whatevs  
+`pkg_add dnstop drill pftop toprump rsync iperf dnscrypt-proxy ` # polipo tor whatevs  
 * Manually add any users and groups needed to run services. dnscrypt-proxy example:  
 `groupadd -g 688 _dnscrypt-proxy`  
 `useradd -c 'dnscrypt-proxy user' -d /var/empty -g 688 -s /sbin/nologin -u 688 _dnscrypt-proxy `  
