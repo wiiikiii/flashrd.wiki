@@ -72,10 +72,11 @@ This guide takes the user step by step through the process of building and custo
 `cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`
 
 #### OpenSMTPD
-* download source  
-`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.tar.gz`
-* Verify sha256 checksum against value posted in https://www.opensmtpd.org/archives/opensmtpd-5.4.5.sum  
-`sha256 -q opensmtpd-5.4.5.tar.gz`
+* download source and SHA256 checksum  
+`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.tar.gz`  
+`ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.sum`  
+* Verify sha256 checksum  
+`sha256 -C opensmtpd-5.4.5.sum opensmtpd-5.4.5.tar.gz`  
 * build  
 `pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; make; make install`  
 
