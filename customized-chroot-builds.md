@@ -44,7 +44,7 @@ This guide takes the user step by step through the process of building and custo
 * copy openup to chroot system    
 `sudo cp /usr/local/sbin/openup ~/chrbsd/usr/local/sbin/`
 * copy pkg.conf to chroot system  
-`sudo cp /etc/pkg.conf /home/seth/chrbsd/etc/`  
+`sudo cp /etc/pkg.conf ~/chrbsd/etc/`  
 * enter the chroot system  
 `sudo chroot ~/chrbsd /bin/ksh`
 * fix name resolution  
