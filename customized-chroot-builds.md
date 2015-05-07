@@ -133,7 +133,9 @@ This guide takes the user step by step through the process of building and custo
 They will be automatically extracted by updated system on first boot  
 
 * Pax switches explained: -w (write) -z (gzip) -s ',^/,,' (strips leading slash) -f (.tgz archive filename)  
-`pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist``  
+```
+pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`
+```
 
 * where onetime-filelist is:  
 `/etc/hostname.*  
