@@ -129,16 +129,8 @@ This guide takes the user step by step through the process of building and custo
 * move the files from ~/imgfiles on the build system to /flash/new dir on an existing flashrd system using scp  
 `scp ~/imgfiles/* user@flashrd.tld:/flash/new/`
  
-* login into existing flashrd system and backup your config files using the pax utility to /flash/onetime.tgz  
-They will be automatically extracted by updated system on first boot  
-
-* Pax switches explained: -w (write) -z (gzip) -s ',^/,,' (strips leading slash) -f (.tgz archive filename)  
-```
-pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`
-```
-
-* where onetime-filelist is:  
-`/etc/hostname.*  
+* login into existing flashrd system and create a list of files to backup that need to survive the upgrade where onetime-filelist is something like:  
+`echo "/etc/hostname.*  
 /etc/myname  
 /etc/ssh  
 /etc/passwd  
@@ -158,7 +150,16 @@ pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`
 /etc/ntpd.conf  
 /etc/bgpd.conf  
 /etc/rc.d/dnscrypt_proxy  
-/etc/dhclient.conf`  
+/etc/dhclient.conf" > /root/onetime-filelist`
+
+and backup your config files using the pax utility to /flash/onetime.tgz  
+They will be automatically extracted by updated system on first boot  
+
+* Pax switches explained: -w (write) -z (gzip) -s ',^/,,' (strips leading slash) -f (.tgz archive filename)  
+```
+pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`
+```
+
  
 * move existing bsd | openbsd.vnd | var.tar files to /flash/old  
 `mv /flash/{bsd,openbsd.vnd,var.tar} /flash/old/`
