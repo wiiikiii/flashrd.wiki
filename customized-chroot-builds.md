@@ -30,7 +30,7 @@ This guide takes the user step by step through the process of building and custo
 * Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done; for i in $SIG; do ftp $MIR/$i; done`  
 
-* Check file integrity of downloaded files by first verifying the SHA256 checklist signature  
+* Check file integrity of downloaded install sets by first verifying the SHA256 checklist signature  
 `signify -V -p /etc/signify/openbsd-57-base.pub -m SHA256`
 
 * Then verify the SHA256 checksum for each install set tarball  
