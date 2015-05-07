@@ -74,7 +74,7 @@ This guide takes the user step by step through the process of building and custo
 #### OpenSMTPD
 * download source  
 `cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.tar.gz`
-* Verify sha256 checksum against value posted in https://opensmtpd.org/announces/release-5.4.5.txt  
+* Verify sha256 checksum against value posted in https://www.opensmtpd.org/archives/opensmtpd-5.4.5.sum  
 `sha256 -q opensmtpd-5.4.5.tar.gz`
 * build  
 `pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; make; make install`  
