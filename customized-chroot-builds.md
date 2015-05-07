@@ -129,10 +129,12 @@ This guide takes the user step by step through the process of building and custo
 * move the files from ~/imgfiles on the build system to /flash/new dir on an existing flashrd system using scp  
 `scp ~/imgfiles/* user@flashrd.tld:/flash/new/`
  
-* login into existing flashrd system and backup your config files to /flash/onetime.tgz so they are automatically extracted by the updated system on first boot  
+* login into existing flashrd system and backup your config files using the pax utility to /flash/onetime.tgz  
+They will be automatically extracted by updated system on first boot  
 
-* Using pax -w (write) -z (gzip) -s ',^/,,' (strips leading slash) -f (.tgz archive filename)
-`pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`    
+* Pax switches explained: -w (write) -z (gzip) -s ',^/,,' (strips leading slash) -f (.tgz archive filename)  
+`pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`  
+
 * where onetime-filelist is:  
 `/etc/hostname.*  
 /etc/myname  
