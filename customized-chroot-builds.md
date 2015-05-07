@@ -47,7 +47,7 @@ This guide takes the user step by step through the process of building and custo
 `sudo chroot ~/chrbsd /bin/ksh`
 * fix name resolution  
 `echo "nameserver 213.73.91.35" > /etc/resolv.conf`
-* patch system with latest updates using openup  
+* patch chroot system with latest updates using openup  
 `openup`
 * remove the openup binpatch files from /var to conserve space  
 `rm -rf /var/db/binpatch/*`
