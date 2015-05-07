@@ -10,7 +10,7 @@ This guide takes the user step by step through the process of building and custo
 `sudo vi /etc/fstab`  
 * remove the "nodev" option from the /home partition mount line. This allows the chroot /dev/tty device to be created.
 * save /etc/fstab and then remount the '/home' filesystem  
-`sudo mount -u /home`
+`sudo mount -u -o dev /home`
 * or simply reboot  
 
 * Install git and clone the flashrd software    
