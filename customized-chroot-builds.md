@@ -152,9 +152,9 @@ This guide takes the user step by step through the process of building and custo
 /etc/rc.d/dnscrypt_proxy  
 /etc/dhclient.conf" > /root/onetime-filelist`
 
-* Use the pax utility to archive them in /flash/onetime.tgz  
+* Use the pax utility to archive them in /flash/onetime.tgz
 ```
-  pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat onetime-filelist`
+  pax -wz -s ',^/,,' -f /flash/onetime.tgz `cat /root/onetime-filelist`
 ```
 * Pax switches explained: -w (write) -z (gzip) -s ',^/,,' (strips leading slash) -f (.tgz archive filename)
  
