@@ -3,7 +3,7 @@ Welcome to the flashrd wiki!
 ### Topics
 [customized chroot builds](https://github.com/yellowman/flashrd/wiki/customized-chroot-builds)
 
-## Change speed on serial connection
+### Change speed on serial connection
 
 On the device:
 
@@ -15,5 +15,5 @@ On the device:
     vi /etc/ttys
     # find line with tty00 and change speed from booting as well
     
-## Installing ports
-## Change some files inside the prepared image and store them
+### Installing ports
+### Change some files inside the prepared image and store them
